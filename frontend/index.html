@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadline: Clothes for everyday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">Threadline</a>
+    <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>Wear it<br>on repeat.</h1>
+    <p>Simple, comfortable clothes for men, women and kids. Order online and pay on delivery.</p>
+  </section>
+
+  <div class="controls">
+    <div id="filters"></div>
+    <input class="search" id="search" type="search" placeholder="Search clothes" aria-label="Search clothes">
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty" hidden>No clothes match your search. Try another word or category.</p>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+    <h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <form class="checkout" id="checkoutForm">
+      <input name="name" placeholder="Full name" required>
+      <input name="phone" placeholder="10-digit phone number" inputmode="numeric" maxlength="10" pattern="\d{10}" required>
+      <textarea name="address" placeholder="Delivery address" rows="3" required></textarea>
+      <button class="primary" type="submit">Place order</button>
+    </form>
+    <div id="checkoutMsg"></div>
+    <button class="remove" id="closeCart" type="button" style="margin-top:16px">Close cart</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

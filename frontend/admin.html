@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadline Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><a class="logo" href="/">Threadline</a><span>Admin</span></header>
+  <div class="admin-wrap">
+    <div class="admin-form">
+      <label for="key">Admin key</label>
+      <input id="key" type="password" placeholder="Enter the ADMIN_KEY from your .env file">
+      <button class="primary" id="login">Load dashboard</button>
+      <div id="authMsg"></div>
+    </div>
+
+    <div id="dash" hidden>
+      <h2>Add a product</h2>
+      <form class="admin-form" id="addForm">
+        <input name="name" placeholder="Product name" required>
+        <select name="category">
+          <option>Men</option><option>Women</option><option>Kids</option><option>Accessories</option>
+        </select>
+        <input name="price" type="number" min="1" placeholder="Price in ₹" required>
+        <label>Tile colour <input name="color" type="color" value="#cccccc"></label>
+        <textarea name="description" placeholder="Short description" rows="2"></textarea>
+        <button class="primary" type="submit">Save product</button>
+        <div id="addMsg"></div>
+      </form>
+
+      <h2>Products</h2>
+      <table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead><tbody id="prodRows"></tbody></table>
+
+      <h2>Orders</h2>
+      <table><thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead><tbody id="orderRows"></tbody></table>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
